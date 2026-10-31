@@ -99,7 +99,7 @@ Apple の公開 API ではなく、iCloud.com の公式 Web 画面を拡張機�
 - 自動コピーはポップアップ側だけで行います。iCloud のタブ（背景文書）ではコピーしません。ポップアップを閉じていた場合は、完了後に開き直すと結果が表示され、コピーできます。
 - 作成中に Service Worker が休止した場合に備え、状態は `chrome.storage.session` に保存します。作成中に中断した場合は「未確認」として自動再試行を止めます。
 - 作成結果を確認できなかった場合、拡張は「未確認」として自動再試行を止めます。iCloud で結果を確認し、チェックを入れてから再開してください。重複作成を避けるための動作です。
-- **実際のログイン済み iCloud+ アカウントでのアドレス作成は未確認です。** 検証は単体テストと、ローカルの模擬 iCloud 画面を使った Chrome E2E が中心です。実アカウントで使う場合は、Apple の公式画面でも結果を確認してください。
+- **実際のログイン済み iCloud+ アカウントでのアドレス作成は未確認です。** 検証は単体テストが中心です。実アカウントで使う場合は、Apple の公式画面でも結果を確認してください。
 - Apple の利用規約・サポートの対象外です。業務や重要な用途で使う場合は、Apple の公式画面でも結果を確認してください。
 - 本拡張は Apple とは関係のない非公式のツールです。
 
@@ -146,16 +146,9 @@ npm install
 npm run typecheck
 npm test
 npm run build
-npm run test:e2e
 ```
 
 - `npm run check`: 型チェック、単体テスト、本番ビルドをまとめて実行します。
-- `npm run test:e2e`: Chrome for Testing（または Chromium）に拡張機能を読み込み、ローカルの模擬 iCloud 画面で作成・コピー・未ログイン・セッション切れ・作成失敗などを確認します。
-- E2E で別の Chrome を使う場合は `CHROME_PATH` を指定してください。
-
-```bash
-CHROME_PATH="/path/to/Google Chrome for Testing" npm run test:e2e
-```
 
 `dist/` は `npm run build` で生成されます。リリース用のパッケージ署名や Chrome Web Store への公開は行っていません。
 

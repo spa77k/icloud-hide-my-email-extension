@@ -99,7 +99,7 @@ UI는 Chrome의 UI 언어에 맞춰 자동으로 전환됩니다. iCloud.com 화
 - 자동 복사는 팝업에서만 수행합니다. iCloud 탭(백그라운드 문서)에서는 복사하지 않습니다. 팝업을 닫았다면 완료 후 다시 열어 결과를 확인하고 복사하세요.
 - Service Worker가 중지되는 경우에 대비해 작업 상태를 `chrome.storage.session`에 저장합니다. 생성 중에 중단되면 ‘확인되지 않음’으로 멈추고 자동으로 재시도하지 않습니다.
 - 생성 결과를 확인할 수 없으면 중복 생성을 막기 위해 ‘확인되지 않음’으로 멈춥니다. iCloud에서 결과를 확인하고 확인란을 선택한 뒤 재개하세요.
-- **실제 로그인된 iCloud+ 계정에서의 주소 생성은 확인하지 않았습니다.** 검증은 단위 테스트와 로컬 모의 iCloud 화면을 사용한 Chrome E2E가 중심입니다. 실제 계정에서 사용할 경우 Apple의 공식 화면에서도 결과를 확인하세요.
+- **실제 로그인된 iCloud+ 계정에서의 주소 생성은 확인하지 않았습니다.** 검증은 단위 테스트가 중심입니다. 실제 계정에서 사용할 경우 Apple의 공식 화면에서도 결과를 확인하세요.
 - 이 확장 프로그램은 Apple 제품이 아니며 Apple의 약관이나 지원 대상이 아닙니다.
 - 이 확장 프로그램은 비공식 도구이며 Apple과 관련이 없습니다.
 
@@ -146,16 +146,9 @@ npm install
 npm run typecheck
 npm test
 npm run build
-npm run test:e2e
 ```
 
 - `npm run check`: 타입 검사, 단위 테스트, 프로덕션 빌드를 실행합니다.
-- `npm run test:e2e`: Chrome for Testing(또는 Chromium)에 확장 프로그램을 로드하고 로컬 모의 iCloud 화면에서 생성, 복사, 미로그인, 세션 만료, 생성 실패 등을 확인합니다.
-- E2E에 다른 Chrome을 사용하려면 `CHROME_PATH`를 지정하세요.
-
-```bash
-CHROME_PATH="/path/to/Google Chrome for Testing" npm run test:e2e
-```
 
 `dist/`는 `npm run build`로 생성됩니다. 이 프로젝트는 서명된 릴리스 패키지나 Chrome 웹 스토어 배포를 제공하지 않습니다.
 

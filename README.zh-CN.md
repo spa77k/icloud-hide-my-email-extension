@@ -99,7 +99,7 @@ iCloud 标签页会保留在后台。需要查看时，请使用弹窗中的「�
 - 自动复制只在弹窗中进行，不会在 iCloud 标签页（后台文档）中复制。如果关闭了弹窗，请在完成后重新打开以查看并复制结果。
 - 为防止 Service Worker 停止导致状态丢失，任务状态保存在 `chrome.storage.session` 中。如果创建中断，扩展会以「未确认」停止，不会自动重试。
 - 如果无法确认创建结果，扩展会以「未确认」停止以避免重复创建。请在 iCloud 中确认结果，勾选确认框后继续。
-- **尚未确认真实登录的 iCloud+ 账户中的地址创建。** 验证主要基于单元测试和针对本地模拟 iCloud 页面的 Chrome E2E。使用真实账户时，请同时在 Apple 的官方界面确认结果。
+- **尚未确认真实登录的 iCloud+ 账户中的地址创建。** 验证主要基于单元测试。使用真实账户时，请同时在 Apple 的官方界面确认结果。
 - 本扩展不是 Apple 产品，不受 Apple 条款或支持覆盖。
 - 本扩展是非官方工具，与 Apple 无关。
 
@@ -146,16 +146,9 @@ npm install
 npm run typecheck
 npm test
 npm run build
-npm run test:e2e
 ```
 
 - `npm run check`：运行类型检查、单元测试和生产构建。
-- `npm run test:e2e`：在 Chrome for Testing（或 Chromium）中加载扩展，并使用本地模拟 iCloud 页面检查创建、复制、未登录、会话过期、创建失败等流程。
-- 如需为 E2E 指定其他 Chrome，请设置 `CHROME_PATH`。
-
-```bash
-CHROME_PATH="/path/to/Google Chrome for Testing" npm run test:e2e
-```
 
 `dist/` 由 `npm run build` 生成。本项目不发布签名安装包，也不发布 Chrome 应用商店版本。
 

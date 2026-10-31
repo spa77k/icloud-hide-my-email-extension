@@ -1,12 +1,8 @@
-export const ICLOUD_PLUS_URL = __E2E__
-  ? "http://127.0.0.1:4173/icloudplus"
-  : "https://www.icloud.com/icloudplus";
+export const ICLOUD_PLUS_URL = "https://www.icloud.com/icloudplus";
 
-export const ICLOUD_MATCH_PATTERN = __E2E__
-  ? "http://127.0.0.1:4173/*"
-  : "https://www.icloud.com/*";
+export const ICLOUD_MATCH_PATTERN = "https://www.icloud.com/*";
 
-export const ICLOUD_ORIGIN = __E2E__ ? "http://127.0.0.1:4173" : "https://www.icloud.com";
+export const ICLOUD_ORIGIN = "https://www.icloud.com";
 
 export type JobStatus =
   | "idle"

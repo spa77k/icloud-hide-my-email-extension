@@ -1,6 +1,3 @@
 node_modules/
-dist-e2e/
-playwright-report/
-test-results/
 .DS_Store
 *.log

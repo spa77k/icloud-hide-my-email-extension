@@ -4,8 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const e2e = process.argv.includes("--e2e");
-const outdir = path.join(root, e2e ? "dist-e2e" : "dist");
+const outdir = path.join(root, "dist");
 
 await rm(outdir, { recursive: true, force: true });
 await mkdir(outdir, { recursive: true });
@@ -22,9 +21,6 @@ await build({
   format: "iife",
   platform: "browser",
   target: ["chrome120"],
-  define: {
-    __E2E__: e2e ? "true" : "false",
-  },
   sourcemap: false,
   minify: false,
   minifySyntax: true,
@@ -42,13 +38,6 @@ await cp(path.join(root, "icons"), path.join(outdir, "icons"), { recursive: true
 await cp(path.join(root, "LICENSE"), path.join(outdir, "LICENSE"));
 
 const manifest = JSON.parse(await readFile(path.join(root, "src", "manifest.json"), "utf8"));
-if (e2e) {
-  manifest.name = "iCloud Hide My Email (E2E)";
-  manifest.host_permissions = ["http://127.0.0.1:4173/*"];
-  for (const script of manifest.content_scripts) {
-    script.matches = ["http://127.0.0.1:4173/*"];
-  }
-}
 await writeFile(path.join(outdir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
-console.log(`built ${e2e ? "E2E" : "production"} extension -> ${outdir}`);
+console.log(`built extension -> ${outdir}`);
