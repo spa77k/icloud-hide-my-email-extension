@@ -1,5 +1,7 @@
 # 検証結果
 
+各節は、見出しの検証日の時点で行った確認の記録です。記録中の `npm run test:e2e` と `tests/e2e/` は、今のリポジトリにはありません。今実行できる確認は `npm run typecheck`、`npm test`、`npm run build` の3つです（`package.json`）。
+
 検証日: 2026-10-17  
 環境: macOS 26.6.2 / Google Chrome 155.0.8059.82 / Google Chrome for Testing 148.0.7778.96
 
